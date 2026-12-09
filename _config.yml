@@ -1,0 +1,9 @@
+exclude:
+  - AGENTS.md
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
