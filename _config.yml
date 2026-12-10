@@ -1,5 +1,13 @@
+title: "Ailamadu's blog"
+description: "Notes on what I'm learning and the projects I'm building."
+url: "https://ailamadu.github.io"
+baseurl: ""
+
+plugins:
+  - jekyll-feed
+
 exclude:
-  - AGENTS.md
+  - README.md
 
 defaults:
   - scope:

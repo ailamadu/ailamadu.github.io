@@ -1,0 +1,21 @@
+---
+layout: base
+---
+{% assign latest = site.posts.first %}
+{% if latest %}
+<article class="post">
+  <header class="post-header">
+    <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: '%B %-d, %Y' }}</time>
+    <h1><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h1>
+  </header>
+  <div class="post-content">
+    {{ latest.content }}
+  </div>
+</article>
+{% endif %}
+
+<section class="recent" aria-labelledby="more-posts">
+  <h2 id="more-posts">More posts</h2>
+  {% include post-list.html skip=1 limit=5 %}
+  <p><a href="{{ '/blog/' | relative_url }}">All posts →</a></p>
+</section>

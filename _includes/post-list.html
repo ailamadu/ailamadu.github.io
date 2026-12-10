@@ -1,0 +1,18 @@
+{% comment %}
+  Lists posts newest first. Defaults to all posts.
+  Optional parameters: posts (list), skip (number), limit (number).
+{% endcomment %}
+{% assign items = include.posts | default: site.posts %}
+{% assign skip = include.skip | default: 0 %}
+{% assign max = include.limit | default: 1000 %}
+<ul class="post-list">
+  {% for post in items offset: skip limit: max %}
+    <li>
+      <a class="post-list-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+      {% if post.description %}
+        <p>{{ post.description | escape }}</p>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
