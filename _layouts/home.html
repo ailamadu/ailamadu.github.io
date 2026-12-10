@@ -1,21 +1,35 @@
 ---
 layout: base
 ---
-{% assign latest = site.posts.first %}
-{% if latest %}
-<article class="post">
-  <header class="post-header">
-    <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: '%B %-d, %Y' }}</time>
-    <h1><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h1>
-  </header>
-  <div class="post-content">
-    {{ latest.content }}
+<section class="hero" aria-labelledby="hero-title">
+  <p class="eyebrow">{{ site.description | escape }}</p>
+  <h1 id="hero-title">{{ site.title | escape }}</h1>
+  <p class="hero-lead">Notes on Oracle databases, migrations, and the automation I build around them.</p>
+  <div class="hero-actions">
+    <a class="button" href="#articles">Explore the articles ↓</a>
+    <a class="button button-secondary" href="https://github.com/{{ site.github_username }}">View GitHub ↗</a>
   </div>
-</article>
-{% endif %}
+  <ul class="tags" aria-label="Topics">
+    <li>Database migration</li>
+    <li>Oracle Database</li>
+    <li>Oracle troubleshooting</li>
+  </ul>
+</section>
 
-<section class="recent" aria-labelledby="more-posts">
-  <h2 id="more-posts">More posts</h2>
-  {% include post-list.html skip=1 limit=5 %}
-  <p><a href="{{ '/blog/' | relative_url }}">All posts →</a></p>
+<section id="articles" class="articles" aria-labelledby="articles-title">
+  <div class="section-head">
+    <p class="eyebrow">The journal</p>
+    <h2 id="articles-title">Latest articles</h2>
+    <p class="count">{{ site.posts.size }} {% if site.posts.size == 1 %}article{% else %}articles{% endif %}</p>
+  </div>
+  {% include post-list.html limit=5 %}
+  {% if site.posts.size > 5 %}
+    <p><a href="{{ '/blog/' | relative_url }}">All posts →</a></p>
+  {% endif %}
+</section>
+
+<section class="about" aria-labelledby="about-title">
+  <p class="eyebrow">About this blog</p>
+  <h2 id="about-title">Learn through working projects</h2>
+  <p>I'm a technical consultant working on Oracle database migrations and cloud infrastructure. These notes cover what I run into and the scripts and tools I build along the way.</p>
 </section>

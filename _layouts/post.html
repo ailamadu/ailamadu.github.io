@@ -3,9 +3,17 @@ layout: base
 ---
 <article class="post">
   <header class="post-header">
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
-    <span class="reading-time">{{ page.content | strip_html | number_of_words | divided_by: 200 | at_least: 1 }} min read</span>
+    <div class="post-meta">
+      {% if page.category %}{{ page.category | escape }} · {% endif %}
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d %B %Y' }}</time>
+      · {{ page.content | strip_html | number_of_words | divided_by: 200 | at_least: 1 }} min read
+    </div>
     <h1>{{ page.title | escape }}</h1>
+    {% if page.tags %}
+      <ul class="tags" aria-label="Tags">
+        {% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+      </ul>
+    {% endif %}
   </header>
   <div class="post-content">
     {{ content }}

@@ -1,7 +1,9 @@
-title: "Ailamadu's blog"
-description: "Notes on what I'm learning and the projects I'm building."
+title: "Madhu's Data Journal"
+description: "Notes from the Terminal"
 url: "https://ailamadu.github.io"
 baseurl: ""
+author: "Madhu"
+github_username: "ailamadu"
 
 plugins:
   - jekyll-feed
