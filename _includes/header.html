@@ -1,13 +1,16 @@
 <header class="site-header">
-  <div class="brand">
-    <a class="brand-name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-    <div class="brand-sub">
-      <span class="brand-tagline">{{ site.description | escape }}</span>
-      <nav aria-label="Main">
-        <a href="{{ '/blog/' | relative_url }}">Articles</a>
-        <a href="https://github.com/{{ site.github_username }}">GitHub ↗</a>
-        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-      </nav>
-    </div>
+  <div class="header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home">
+      <span class="monogram" aria-hidden="true">{{ site.monogram | escape }}</span>
+      <span>
+        {{ site.title | escape }}
+        <span class="brand-detail">{{ site.description | escape }}</span>
+      </span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="{{ '/blog/' | relative_url }}">Articles</a>
+      <a href="https://github.com/{{ site.github_username }}">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </nav>
   </div>
 </header>

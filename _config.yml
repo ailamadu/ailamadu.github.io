@@ -3,6 +3,7 @@ description: "Notes from the Terminal"
 url: "https://ailamadu.github.io"
 baseurl: ""
 author: "Madhu"
+monogram: "MA"
 github_username: "ailamadu"
 
 plugins:

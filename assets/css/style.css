@@ -178,47 +178,67 @@ time {
 }
 
 
-/* Site header */
+/* Site header (matches the reference layout: monogram, name and tagline, nav on the right) */
 .site-header {
-  max-width: 46rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  width: 100%;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+.header-inner {
+  max-width: 1170px;
   margin: 0 auto;
-  padding: 1.5rem 1.5rem 0;
+  padding: 0 40px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 .brand {
   display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-.brand-name {
-  font: 500 1.1rem Georgia, serif;
-  letter-spacing: -0.01em;
+  gap: 12px;
+  align-items: center;
   color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
   text-decoration: none;
 }
-.brand-name:hover,
-.brand-name:focus-visible {
-  text-decoration: underline;
-}
-.brand-sub {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 1.25rem;
-}
-.brand-tagline {
-  font-size: 0.85rem;
+.brand-detail {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.45px;
   color: var(--muted);
+  margin-top: 5px;
+}
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  background: var(--text);
+  color: var(--bg);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 16px;
+  font-weight: 400;
 }
 .site-header nav {
   display: flex;
-  gap: 1.25rem;
-  font-size: 0.9rem;
+  gap: 29px;
 }
 .site-header nav a {
+  color: var(--muted);
+  font-size: 13px;
   text-decoration: none;
 }
 .site-header nav a:hover,
 .site-header nav a:focus-visible {
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -401,25 +421,33 @@ main {
 
 /* Page width: wide on the homepage and list pages (10% margin each side),
    narrower for reading a single post. Full width on phones. */
-body.layout-wide .site-header,
 body.layout-wide main,
 body.layout-wide .site-footer {
   width: 80%;
   max-width: none;
 }
-body.layout-post .site-header,
 body.layout-post main,
 body.layout-post .site-footer {
   width: 100%;
   max-width: 42rem;
 }
 @media (max-width: 760px) {
-  body.layout-wide .site-header,
   body.layout-wide main,
   body.layout-wide .site-footer,
-  body.layout-post .site-header,
   body.layout-post main,
   body.layout-post .site-footer {
     width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .header-inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 1rem 1.25rem;
+    gap: 0.75rem 1.25rem;
+  }
+  .site-header nav {
+    gap: 1.1rem;
   }
 }
