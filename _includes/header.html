@@ -1,0 +1,11 @@
+<header class="site-header">
+  <a class="brand" href="{{ '/' | relative_url }}">
+    <span class="brand-name">{{ site.title | escape }}</span>
+    <span class="brand-tagline">{{ site.description | escape }}</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="{{ '/blog/' | relative_url }}">Articles</a>
+    <a href="https://github.com/{{ site.github_username }}">GitHub ↗</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </nav>
+</header>

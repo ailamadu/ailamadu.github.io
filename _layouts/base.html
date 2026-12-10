@@ -15,11 +15,10 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  {% include header.html %}
   <main id="main">
     {{ content }}
   </main>
-  <footer class="site-footer">
-    <a href="{{ '/blog/' | relative_url }}">All posts</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-  </footer>
+  {% include footer.html %}
 </body>
 </html>
