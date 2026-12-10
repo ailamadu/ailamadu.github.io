@@ -1,96 +1,23 @@
-{% assign post = page %}
-{% assign post_content = content %}
-{% if page.show_latest_post %}
-  {% assign post = site.posts.first %}
-  {% assign post_content = post.content %}
-{% endif %}
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% if post.description %}
-    <meta name="description" content="{{ post.description | escape }}">
+---
+layout: base
+---
+<article class="post">
+  <header class="post-header">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+    <span class="reading-time">{{ page.content | strip_html | number_of_words | divided_by: 200 | at_least: 1 }} min read</span>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-content">
+    {{ content }}
+  </div>
+</article>
+
+<nav class="post-nav" aria-label="Post navigation">
+  {% if page.previous %}
+    <a class="prev" href="{{ page.previous.url | relative_url }}"><span>Previous</span>{{ page.previous.title | escape }}</a>
   {% endif %}
-  <title>{{ post.title | escape }}</title>
-  <style>
-    :root {
-      color-scheme: light;
-      background: #faf8f3;
-      color: #242820;
-      font-family: system-ui, sans-serif;
-    }
-
-    main {
-      max-width: 38rem;
-      margin: clamp(4rem, 12vw, 9rem) auto;
-      padding-inline: 1.5rem;
-    }
-
-    time {
-      color: #49634e;
-      font-size: 0.9rem;
-    }
-
-    h1 {
-      margin: 0.5rem 0 1.5rem;
-      font: 500 clamp(2.75rem, 8vw, 5rem)/1.05 Georgia, serif;
-      letter-spacing: -0.04em;
-    }
-
-    p {
-      font-size: 1.125rem;
-      line-height: 1.7;
-    }
-
-    a {
-      color: #49634e;
-    }
-
-    h1 a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    h1 a:hover,
-    h1 a:focus-visible {
-      text-decoration: underline;
-    }
-
-    nav {
-      margin-top: 3rem;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <article>
-      <header>
-        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time>
-        {% if page.show_latest_post %}
-          <h1><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h1>
-        {% else %}
-          <h1>{{ post.title | escape }}</h1>
-        {% endif %}
-      </header>
-      {{ post_content }}
-    </article>
-    {% if page.show_latest_post %}
-      {% if site.posts.size > 1 %}
-        <nav aria-labelledby="earlier-posts">
-          <h2 id="earlier-posts">Earlier posts</h2>
-          <ul>
-            {% for earlier_post in site.posts offset: 1 %}
-              <li><a href="{{ earlier_post.url | relative_url }}">{{ earlier_post.title | escape }}</a></li>
-            {% endfor %}
-          </ul>
-        </nav>
-      {% endif %}
-    {% else %}
-      <nav aria-label="Blog navigation">
-        <a href="{{ '/' | relative_url }}">Back to the blog</a>
-      </nav>
-    {% endif %}
-  </main>
-</body>
-</html>
+  {% if page.next %}
+    <a class="next" href="{{ page.next.url | relative_url }}"><span>Next</span>{{ page.next.title | escape }}</a>
+  {% endif %}
+</nav>
+<p class="back"><a href="{{ '/blog/' | relative_url }}">← All posts</a></p>
