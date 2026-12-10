@@ -548,3 +548,30 @@ body.layout-post .site-footer {
     padding: 1.5rem 1.25rem;
   }
 }
+
+/* Align header and footer content with the page body.
+   Body is 80% wide on list pages and 42rem on posts, with 1.5rem inner padding. */
+body.layout-wide .header-inner,
+body.layout-wide .footer-inner {
+  max-width: none;
+  width: 80%;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+body.layout-post .header-inner,
+body.layout-post .footer-inner {
+  max-width: 42rem;
+  width: 100%;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+@media (max-width: 760px) {
+  body.layout-wide .header-inner,
+  body.layout-wide .footer-inner,
+  body.layout-post .header-inner,
+  body.layout-post .footer-inner {
+    width: 100%;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
