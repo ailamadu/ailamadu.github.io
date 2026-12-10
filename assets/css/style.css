@@ -392,3 +392,28 @@ main {
 .site-footer p {
   margin: 0.25rem 0;
 }
+
+/* Page width: wide on the homepage and list pages (10% margin each side),
+   narrower for reading a single post. Full width on phones. */
+body.layout-wide .site-header,
+body.layout-wide main,
+body.layout-wide .site-footer {
+  width: 80%;
+  max-width: none;
+}
+body.layout-post .site-header,
+body.layout-post main,
+body.layout-post .site-footer {
+  width: 100%;
+  max-width: 42rem;
+}
+@media (max-width: 760px) {
+  body.layout-wide .site-header,
+  body.layout-wide main,
+  body.layout-wide .site-footer,
+  body.layout-post .site-header,
+  body.layout-post main,
+  body.layout-post .site-footer {
+    width: 100%;
+  }
+}
