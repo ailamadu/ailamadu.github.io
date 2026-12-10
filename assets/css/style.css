@@ -575,3 +575,10 @@ body.layout-post .footer-inner {
     padding-right: 1.25rem;
   }
 }
+
+/* Footer band spans the full page width; only its inner content is aligned to the body column */
+body.layout-wide .site-footer,
+body.layout-post .site-footer {
+  width: 100%;
+  max-width: none;
+}
