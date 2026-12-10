@@ -250,7 +250,7 @@ main {
 
 /* Hero */
 .hero {
-  padding: 3rem 0 2.5rem;
+  padding: 1rem 0 2rem;
   border-bottom: 1px solid var(--rule);
 }
 .hero h1 {
@@ -449,5 +449,25 @@ body.layout-post .site-footer {
   }
   .site-header nav {
     gap: 1.1rem;
+  }
+}
+
+/* Hero: title and button share one row; lead text stays on one line on wide screens */
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+.hero-top h1 {
+  margin: 0.5rem 0 1rem;
+}
+.hero-lead {
+  max-width: none;
+}
+@media (min-width: 761px) {
+  .hero-lead {
+    white-space: nowrap;
   }
 }
