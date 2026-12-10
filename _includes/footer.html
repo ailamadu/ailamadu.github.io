@@ -1,7 +1,12 @@
 <footer class="site-footer">
-  <p>© {{ 'now' | date: '%Y' }} {{ site.author | escape }} · {{ site.description | escape }}</p>
-  <p>
-    <a href="{{ '/feed.xml' | relative_url }}">RSS / Atom</a> ·
-    <a href="https://github.com/{{ site.github_username }}/{{ site.github_username }}.github.io">Site source ↗</a>
-  </p>
+  <div class="footer-inner">
+    <div>
+      <p>© {{ 'now' | date: '%Y' }} {{ site.author | escape }}</p>
+      <p class="footer-tagline">{{ site.description | escape }}</p>
+    </div>
+    <div class="footer-links">
+      <a href="{{ '/feed.xml' | relative_url }}">RSS / Atom</a>
+      <a href="https://github.com/{{ site.github_username }}/{{ site.github_username }}.github.io">Site source ↗</a>
+    </div>
+  </div>
 </footer>
